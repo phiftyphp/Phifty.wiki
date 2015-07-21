@@ -9,6 +9,25 @@ Bundle
 Bundle classes are modules, in which you can define routes, assets, controllers, schemas.
 
 
+### Creating new bundle
+
+To create a bundle, you can use the out-of-box generator command to help you generate the structure:
+
+    php bin/phifty new bundle ProductBundle
+
+The default base directory of new bundles are defined by BundleService in
+config/framework.yml config file. you can change the bundle load path to elsewhere if you want.
+
+```
+  ....
+  BundleService:
+    Paths:
+      - bundles
+      - other_bundles
+      - 3rd_party_bundles
+```
+
+
 ### Defining Routes in Bundle
 
 To define a route in your bundle class, simply add `init` method, and write your routes as below:
