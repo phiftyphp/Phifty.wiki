@@ -26,6 +26,59 @@ class ProductBundle
 
 ### Adding New Model in Bundle
 
+### Adding Assets to Bundle
+
+The assets may be put in bundle directory, for example, here is the structure
+of CRUD bundle class:
+
+```
+─ bundles
+  ├── CRUD
+  │   ├── Assets
+  │   │   ├── phifty-crud
+  │   │   └── tchooser
+  │   │       ├── css
+  │   │       │   └── images
+  │   │       └── js
+  │   ├── Controller
+  │   ├── Templates
+  │   │   └── widgets
+```
+
+To let phifty knows your assets, you need to add `assets()` method to your bundle class:
+
+```php
+class FooBundle
+{
+    public function assets() {
+        return ['phifty-crud'];
+    }
+
+}
+```
+
+Then the assets will be export to `webroot/assets` directory, when you run:
+
+    php bin/phifty asset --link
+
+You can `ls -l webroot/assets` to see the exported assets.
+
+To include your asset in templates, you can use `{% assets %}` directive to
+where you want to include your asset files, e.g.:
+
+    {% assets "jquery-1.10" %}
+
+Or you can include multiple assets at one time:
+
+    {% assets "jquery-1.10", "bootstrap-2" %}
+
+To compile the assets into named target:
+
+    {% assets "jquery-1.10", "bootstrap-2" as "myapp" %}
+    {% assets "foo", "bar" as "subapp" %}
+
+The asset target separates the asset compilation unit, so you don't have to
+recompile all assets if you only changed one of them.
 
 Controller
 ----------------
