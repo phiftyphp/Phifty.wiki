@@ -25,6 +25,6 @@ Command format:
 
 Examples:
 
-    php bin/phifty new action ProductBundle CreateProductType
-    php bin/phifty new action MyApp CreateUserRole
+    php bin/phifty new action ProductBundle CreateProductType   # Generates ProductBundle\Action\CreateProductTYpe
+    php bin/phifty new action MyApp CreateUserRole              # Generates MyApp\Action\CreateUserRole
 
