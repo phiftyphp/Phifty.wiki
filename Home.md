@@ -9,14 +9,31 @@ Bundle
 Bundle classes are modules, in which you can define routes, assets, controllers, schemas.
 
 
+### Defining Routes in Bundle
+
+To define a route in your bundle class, simply add `init` method, and write your routes as below:
 
 
-Defining Routes
+```php
+class ProductBundle 
+{
+    public function init()
+    {
+        $this->route('/foo'  , 'FooController');  // route to ProductBundle\Controller\FooController
+    }
+}
+```
+
+### Adding New Model in Bundle
+
+
+Controller
 ----------------
 
 
-Adding New Model
+Schema
 ----------------
+
 
 
 Generators
