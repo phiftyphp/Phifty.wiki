@@ -9,10 +9,10 @@ Generators
 
 Command format:
 
-   php bin/phifty new action {bundleName} {actionName}
+    php bin/phifty new action {bundleName} {actionName}
 
 Examples:
 
-   php bin/phifty new action ProductBundle CreateProductType
-   php bin/phifty new action MyApp CreateUserRole
+    php bin/phifty new action ProductBundle CreateProductType
+    php bin/phifty new action MyApp CreateUserRole
 
