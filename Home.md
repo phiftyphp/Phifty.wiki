@@ -111,9 +111,9 @@ You can then check the database difference by running the diff command:
 
 To migrate your model schema into your current database is pretty easy, simply run:
 
-    php bin/lazy migrate -U
+    php bin/lazy migrate automatic
 
-The `-U` option above will convert the database difference into SQL statements
+The command above will convert the database difference into SQL statements
 for your migration automatically.
 
 
