@@ -18,7 +18,7 @@ To create a bundle, you can use the out-of-box generator command to help you gen
 The default base directory of new bundles are defined by BundleService in
 config/framework.yml config file. you can change the bundle load path to elsewhere if you want.
 
-```
+```yaml
   ....
   BundleService:
     Paths:
@@ -26,6 +26,24 @@ config/framework.yml config file. you can change the bundle load path to elsewhe
       - other_bundles
       - 3rd_party_bundles
 ```
+
+After you generated the bundle class, remember to add your bundle class into `config/framework.yml` like this:
+
+```yaml
+Bundles:
+  CoreBundle:
+  CommonBundle:
+  AdminUI:
+    menuStyle: aim
+  ProductBundle:
+    option1: 
+    option2:
+    option3:
+      suboption1:
+      suboption2:
+```
+
+You can try to run `php main.php` to see if it loads successfully.
 
 
 ### Defining Routes in Bundle
@@ -44,6 +62,29 @@ class ProductBundle
 ```
 
 ### Adding New Model in Bundle
+
+Once we created ProductBundle, we will need to create our Product model:
+
+    php bin/phifty new schema ProductBundle Product
+
+The command above will create a file `bundles/ProductBundle/Model/ProductSchema.php`, 
+The schema is defined using LazyRecord's DeclareSchema. (see `LazyRecord\Schema\DeclareSchema`)
+
+Once you've done, you can now compile your schema to model files:
+
+    php bin/lazy schema build -f   # -f means force build
+
+You can then check the database difference by running the diff command:
+
+    php bin/lazy diff
+
+To migrate your model schema into your current database is pretty easy, simply run:
+
+    php bin/lazy migrate -U
+
+The `-U` option above will convert the database difference into SQL statements
+for your migration automatically.
+
 
 ### Adding Assets to Bundle
 
