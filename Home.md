@@ -46,22 +46,53 @@ Bundles:
 You can try to run `php main.php` to see if it loads successfully.
 
 
-### Defining Routes in Bundle
+### Adding Controller to Bundle
 
-To define a route in your bundle class, simply add `init` method, and write your routes as below:
+
+To add a controller class in your bundle class, you can simply run:
+
+    php bin/phifty new controller ProductBundle NewProductController
+
+The above command should generate `bundles/ProductBundle/Controller/NewProductController.php` for you.
+
+
+### Rendering results from Controller
+
+open `bundles/ProductBundle/Controller/NewProductController.php`, you should see an empty controller class.
+
+To render a JSON response, you can write:
 
 
 ```php
-class ProductBundle 
+class NewProductController extends Controller
+{
+    public function indexAction()
+    {
+        return $this->toJson([ 'foo' => 'bar' ]);
+    }
+
+}
+```
+
+
+### Defining Routes in Bundle
+
+To define a route for a controller class (which we just created) in your bundle
+class, simply add `init` method to your bundle class, and write your routes as below:
+
+
+```php
+use Phifty\Bundle;
+class ProductBundle extends Bundle
 {
     public function init()
     {
-        $this->route('/foo'  , 'FooController');  // route to ProductBundle\Controller\FooController
+        $this->route('/new-products'  , 'NewProductController:index');  // route to ProductBundle\Controller\NewProductController's indexAction method
     }
 }
 ```
 
-### Adding New Model in Bundle
+### Adding New Model to Bundle
 
 Once we created ProductBundle, we will need to create our Product model:
 
