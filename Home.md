@@ -6,6 +6,8 @@ Welcome to the Phifty wiki!
 
 Bundle
 -------
+Bundle classes are modules, in which you can define routes, assets, controllers, schemas.
+
 
 
 
@@ -23,13 +25,42 @@ Phifty integrated GenPHP as its generator, the format below is the common genera
 
     php bin/phifty new {type} {bundleName} {typeName}
 
-The valid types are `action`, `controller`, `schema`.
+The valid types are `bundle`, `action`, `controller`, `schema`.
 
 `{bundleName}` is used for locating path, it will automatically find the bundle
 path and create the related file for you. for example, we have MyApp bundle
 class located in `applications`, and `ProductBundle` located in `bundles`,
 calling generator command with `MyApp` will generate related files under
 `applications/MyApp`.
+
+### Generating Bundle Structure
+
+The base directory for generating bundle structure is registerd from the bundle
+service in `config/framework.yml`, for example:
+
+    BundleService:
+      Paths:
+      - bundles
+
+Command format:
+
+    $ php bin/phifty new bundle {bundleName}
+
+Examples:
+
+    $ php bin/phifty new bundle FooBundle
+    create        bundles/FooBundle/Model
+    create        bundles/FooBundle/Controller
+    create        bundles/FooBundle/Action
+    create        bundles/FooBundle/Templates
+    create        bundles/FooBundle/Assets
+    create        bundles/FooBundle/Config
+    create        bundles/FooBundle/Translation
+    render        bundles/FooBundle/FooBundle.php
+    Done
+
+
+
 
 ### Generating Model Schema
 
