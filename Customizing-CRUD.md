@@ -1,0 +1,1 @@
+The behavior of built-in CRUD UI generator is defined in `CRUD\CRUDHandler`, you can specify the model class in the class property to generate list page, edit page and other related UI components.
