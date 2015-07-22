@@ -117,6 +117,47 @@ The command above will convert the database difference into SQL statements
 for your migration automatically.
 
 
+### Adding CRUD Generator to existing model
+
+First you need to create the CRUDHandler class for CRUD routes, you can generate the class automatically via the command below:
+
+    php bin/phifty new crud_handler ProductBundle Product
+
+
+The generated ProductCRUDHandler class will be:
+
+```php
+<?php
+namespace ProductBundle;
+use Phifty\Bundle;
+use Phifty\Region;
+use Phifty\Web\RegionPager;
+use ProductBundle\Model\CategoryCollection;
+use ProductBundle\Model\Category;
+use ProductBundle\Model\ProductImage;
+use ProductBundle\Model\ProductImageCollection;
+use ProductBundle\Model\Feature;
+use ProductBundle\Model\FeatureCollection;
+use UseCaseBundle\Model\UseCaseCollection;
+use Phifty\CollectionUtils;
+
+class ProductCRUDHandler extends \AdminUI\CRUDHandler
+{
+    public $modelClass = 'ProductBundle\\Model\\Product';
+    public $crudId     = 'product';
+    public $templateId = 'product';
+}
+```
+
+You can then mount your CRUD routes via `init()` method defined in ProductBundle class:
+
+```php
+public function init()
+{
+    $this->expandRoute('/bs/product',          'ProductCRUDHandler');
+}
+```
+
 ### Adding Assets to Bundle
 
 The assets may be put in bundle directory, for example, here is the structure
