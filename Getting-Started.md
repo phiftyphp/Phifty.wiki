@@ -30,7 +30,11 @@ vim config/database.yml
 vim config/framework.yml
 ```
 
+Run build-conf command to compile the YAML config files into php sources:
 
+```
+php vendor/bin/phifty build-conf
+```
 
 
 
