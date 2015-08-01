@@ -23,6 +23,14 @@ Run `composer install` to install the dependencies:
 composer install
 ```
 
+Edit the configuration files under `config`:
+
+```
+vim config/database.yml
+vim config/framework.yml
+```
+
+
 
 
 
