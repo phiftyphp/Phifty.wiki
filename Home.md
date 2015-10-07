@@ -1,6 +1,7 @@
 Welcome to the Phifty wiki!
 
-[[Getting Started]]
+- [[Getting Started]]
+- [[Current User]]
 
 
 
