@@ -42,6 +42,14 @@ If you prefer apache2, you can run:
 
     php bin/phifty server-config --apache2
 
+
+By default, `server-config` command automatically detect your fastcgi listening socket by parsing your php-fpm config file,
+to override the socket setting, you can pass a `fastcgi` option:
+
+    php bin/phifty server-config --nginx --fastcgi localhost:9001
+
+
+
 To set up your nginx virtual host to webroot directory manually, here is the sample config file:
 
 ```
