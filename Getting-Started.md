@@ -25,11 +25,14 @@ vim config/database.yml
 vim config/framework.yml
 ```
 
-Run build-conf command to compile the YAML config files into php sources:
+Run bootstrap command to compile the bootstrap script:
 
-```
-php vendor/bin/phifty build-conf
-```
+    php vendor/bin/phifty bootstrap
+
+Run asset command to install asset files into the webroot directory:
+
+    php vendor/bin/phifty asset --link
+
 
 
 ### Configuring HTTP server configuration
