@@ -40,7 +40,7 @@ Phifty framework provides a simple command helps you configure the web server, i
 
 If you prefer apache2, you can run:
 
-    php bin/phifty server-config --apachd2
+    php bin/phifty server-config --apache2
 
 To set up your nginx virtual host to webroot directory manually, here is the sample config file:
 
