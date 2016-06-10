@@ -2,17 +2,10 @@ Create composer.json config in your project:
 
 ```
 {
-    "name": "app/myapp",
+    "name": "app-name",
     "require": {
         "php": ">=5.4.0",
-        "corneltek/twig-markdown": "*",
-        "corneltek/webui": "*",
-        "corneltek/phifty-core": "dev-master"
-    },
-    "require-dev": {},
-    "version": "1.0",
-    "scripts": {
-        "post-install-cmd": [ "Phifty\\Installer\\ComposerInstaller::postInstall" ]
+        "corneltek/phifty": "3.0.x-dev"
     }
 }
 ```
@@ -20,7 +13,7 @@ Create composer.json config in your project:
 Run `composer install` to install the dependencies:
 
 ```
-composer install
+composer install --prefer-source
 ```
 
 Edit the configuration files under `config`:
