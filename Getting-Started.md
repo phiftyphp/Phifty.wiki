@@ -36,11 +36,11 @@ php vendor/bin/phifty build-conf
 
 Phifty framework provides a simple command helps you configure the web server, if you're using nginx, you can simply run:
 
-   php bin/phifty server-config --nginx
+    php bin/phifty server-config --nginx
 
 If you prefer apache2, you can run:
 
-   php bin/phifty server-config --apachd2
+    php bin/phifty server-config --apachd2
 
 To set up your nginx virtual host to webroot directory manually, here is the sample config file:
 
