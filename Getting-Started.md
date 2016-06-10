@@ -1,3 +1,5 @@
+### Setting up configuration
+
 Create composer.json config in your project:
 
 ```
@@ -29,7 +31,18 @@ Run build-conf command to compile the YAML config files into php sources:
 php vendor/bin/phifty build-conf
 ```
 
-Set up your nginx virtual host to webroot directory:
+
+### Configuring HTTP server configuration
+
+Phifty framework provides a simple command helps you configure the web server, if you're using nginx, you can simply run:
+
+   php bin/phifty server-config --nginx
+
+If you prefer apache2, you can run:
+
+   php bin/phifty server-config --apachd2
+
+To set up your nginx virtual host to webroot directory manually, here is the sample config file:
 
 ```
 server {
