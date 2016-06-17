@@ -7,7 +7,7 @@ Create composer.json config in your project:
     "name": "app-name",
     "require": {
         "php": ">=5.4.0",
-        "corneltek/phifty": "3.0.x-dev"
+        "corneltek/phifty": "3.1.x-dev"
     }
 }
 ```
@@ -32,8 +32,6 @@ Run bootstrap command to compile the bootstrap script:
 Run asset command to install asset files into the webroot directory:
 
     php vendor/bin/phifty asset --link
-
-
 
 ### Configuring HTTP server configuration
 
